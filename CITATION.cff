@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the preprint.
+title: Parity changes of the first mode of a strictly convex clamped plate
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/clamped-plate-parity
+license: CC-BY-4.0
+keywords:
+- Clamped plate
+- buckling
+- reflection parity
+- eigenvalue multiplicity
+preferred-citation:
+  type: unpublished
+  title: Parity changes of the first mode of a strictly convex clamped plate
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  year: 2026
+  url: https://github.com/Vexpatrix/clamped-plate-parity
+  notes: Preprint dated 2 December 2026.

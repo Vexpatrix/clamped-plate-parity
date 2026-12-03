@@ -1,0 +1,276 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Parity changes of the first mode of a strictly convex clamped plate},pdfauthor={Daniel Duncan}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\evenEven}{\mathrm{EE}}
+\newcommand{\oddEven}{\mathrm{OE}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\title{\textcolor{accent}{Parity changes of the first mode\protect\\of a strictly convex clamped plate}}
+\author{Daniel Duncan\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The first mode of a strictly convex clamped plate can change reflection parity twice as the plate is stretched. I give an explicit family of real-analytic planar domains on which the first buckling mode is even, odd, then even under the same reflection. The clamped operator $\Delta^2+9\Delta$ has the same parity sequence and a positive first eigenvalue throughout its tested span. For each problem I bracket two transverse crossings, prove that the first eigenvalue is double there, and determine the parity between and on either side of them over a finite span. A rectangle with two hinged sides supplies the eigenvalue count. Restoring the mean normal derivative on one side leaves enough separation for a residual bound to control both the first eigenvalue and its derivative.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Clamped plate, buckling, reflection parity, eigenvalue multiplicity.
+
+\section{Introduction}
+
+Stretch a plate while keeping both its mirror lines. The first mode can stop being even across the short axis, acquire that axis as a nodal line, and later give it back. At each change two independent modes have the same energy. This happens on a family whose boundary is real analytic and has positive curvature everywhere.
+
+Antunes \cite[\S3.1]{antunes} gave numerical evidence of a sign-changing first buckling eigenfunction on a convex analytic plate. Buoso and Parini \cite{buoso-parini} studied the buckling modes of annuli and proved mode changes in rectangles with two hinged sides. Their separated rectangle spectrum provides the comparison used here. For compressed vibration, Antunes, Buoso and Freitas \cite[p.~1890, Fig.~4]{compression} observed different reflection parities numerically on computed optimizers at different large compressions. The examples here have fully clamped boundaries and give exact intervals for changes in the first mode. In the compressed problem I use one fixed compression and prove positivity of the operator over the stated span.
+
+For $d\in\{4,6\}$ and $a>0$ set
+\begin{equation}\label{eq:domain}
+  \Omega_d(a)=\left\{(X,Y)\in\mathbb R^2:\frac{(X/a)^2+19(X/a)^d}{20}+Y^2<1\right\}.
+\end{equation}
+The two problems, both on $H^2_0(\Omega_d(a))$, have the Rayleigh quotients
+\begin{equation}\label{eq:quotients}
+  \frac{\int (\Delta u)^2}{\int |\nabla u|^2}
+  \qquad\text{and}\qquad
+  \frac{\int (\Delta u)^2-9\int |\nabla u|^2}{\int u^2}.
+\end{equation}
+Here $\evenEven$ means even in both coordinates and $\oddEven$ means odd in $X$ and even in $Y$. In the odd case, the reflection $X\mapsto-X$ acts by multiplication by $-1$ on the first eigenspace. Every first eigenfunction then changes sign across $X=0$ in the sense that reflected values have opposite signs.
+
+\begin{theorem}\label{thm:main}
+For buckling on $\Omega_6(a)$, the first eigenvalue is simple throughout $[3,6.5]$ except at two points, one in each interval
+\[
+  (3.55160,3.55170),\qquad (5.98750,5.98800).
+\]
+Its parity is $\oddEven$ strictly between these points and $\evenEven$ on the rest of the simple range. For $\Delta^2+9\Delta$ on $\Omega_6(a)$ the same statement holds on $[3.5,8]$ with the brackets
+\[
+  (4.50870,4.50880),\qquad (6.93450,6.93500).
+\]
+The first eigenvalue of this operator exceeds $1.75$ throughout $[3.5,8]$.
+For buckling on $\Omega_4(a)$ there is exactly one exceptional point in $[4,6.5]$. It lies in $(4.86810,4.86815)$. The first eigenvalue is simple with parity $\evenEven$ to its left and $\oddEven$ to its right. At each of the five exceptional points, the first eigenvalue is double and the two parity branches have different derivatives.
+\end{theorem}
+
+\begin{figure}[!ht]
+\centering
+\input{centre-lines.tex}
+\begin{tikzpicture}[x=1.65cm,y=0.72cm]
+  \foreach \pos/\aspect/\parity/\curve in {0/3/\evenEven/\firstcurve,4.35/4/\oddEven/\secondcurve,8.70/6.5/\evenEven/\thirdcurve} {
+    \begin{scope}[xshift=\pos cm]
+      \draw[black!32] (-1,0)--(1,0);
+      \draw[black!32,densely dashed] (0,-1.1)--(0,1.1);
+      \draw[accent,very thick] plot coordinates {\curve};
+      \node[above,font=\small] at (0,1.2) {$a=\aspect\quad(\parity)$};
+      \node[below,font=\small] at (0,-1.2) {$X/a$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Centre-line profiles of polynomial trial functions for buckling on $\Omega_6(a)$, scaled to unit maximum absolute value along $Y=0$. The middle profile vanishes at the reflection line. The two outer profiles are even.}
+\label{fig:profiles}
+\end{figure}
+
+Table~\ref{tab:gaps} gives point checks for the parity sequence. To extend them to intervals, we enclose the difference of the two parity eigenvalues and then its derivative near each crossing. Both steps use a lower bound on the second eigenvalue within each sector.
+
+\section{Symmetry and continuity}
+
+Write $F$ for the defining polynomial in \eqref{eq:domain}. Its Hessian is bounded below by $\operatorname{diag}(1/(10a^2),2)$, and $(X,Y)\cdot\nabla F\ge 2F$ on $\mathbb R^2$. Thus $F=1$ is a regular analytic curve with positive curvature. Each domain is invariant under both coordinate reflections and is contained in $R_a=(-a,a)\times(-1,1)$.
+
+The two forms split into four parity sectors. Oddness in $Y$ gives $\int|\nabla u|^2\ge\pi^2\int u^2$ by zero extension to the strip and the Dirichlet inequality on $(0,1)$. Since $\int|\nabla u|^2=-\int u\Delta u$, the odd-in-$Y$ first eigenvalue is at least $\pi^2$ for buckling and at least $\pi^2(\pi^2-9)$ for the compressed operator. For each family this lower bound exceeds the even-in-$Y$ trial upper bound at the smallest $a$ in Table~\ref{tab:gaps}. Domain inclusion and min--max carry the upper bound to all larger $a$ in the indicated ranges, excluding both odd-in-$Y$ sectors.
+
+The change of variables $(X,Y)=(ax,y)$ puts all forms on a fixed space. Relative form bounds on compact parameter intervals give continuity of every fixed indexed eigenvalue by min--max. In particular, the difference of the two even-in-$Y$ sector minima is continuous. A reversal of its sign in a bracket forces a tie. Once the sector minima are simple, the ground eigenspace at a tie is the sum of two lines, one in each sector.
+
+\section{A rectangle comparison with one trace restored}\label{sec:rectangle}
+
+In either of the two even-in-$Y$ sectors, zero extension into $R_a$ gives a subspace of the space with clamped data on $Y=\pm1$ and with only $u=0$ imposed on $X=\pm a$. The relaxed vertical sides are hinged in the associated eigenproblem. Separation in the Dirichlet basis on $(-a,a)$ gives wavenumbers
+\[
+ k_n=\frac{(n+\theta)\pi}{a},\qquad n\ge0,\qquad
+ \theta=\begin{cases}1/2&\text{in }\evenEven,\\1&\text{in }\oddEven.\end{cases}
+\]
+The normalized $X$ modes are $a^{-1/2}\cos(k_n X)$ in the first case and $a^{-1/2}\sin(k_n X)$ in the second. The remaining coordinate has even clamped data on $(-1,1)$.
+
+For a spectral threshold $\rho$, let $Q$ be the shifted quadratic form in the relaxed sector. Write $D=\partial_Y$. The separated operators are
+\begin{equation}\label{eq:Qn}
+ Q_n=(D^2-k_n^2)^2+\rho(D^2-k_n^2)
+ \quad\text{or}\quad
+ Q_n=(D^2-k_n^2)^2+9(D^2-k_n^2)-\rho,
+\end{equation}
+for buckling or compressed vibration, respectively. Both factor as $(D^2-\alpha^2)(D^2+\beta^2)$ with the following parameters, where $k=k_n$.
+\[
+\begin{array}{c|cc}
+ &\alpha^2&\beta^2\\ \hline
+ \text{buckling}&k^2&\rho-k^2\\
+ \text{compressed vibration}&s+k^2-9&s-k^2,\qquad s=(9+\sqrt{81+4\rho})/2.
+\end{array}
+\]
+
+The counting test is easiest to describe first for buckling. At an even transverse eigenvalue the boundary determinant is equivalent to
+\begin{equation}\label{eq:root}
+ \beta\tan\beta+\alpha\tanh\alpha=0.
+\end{equation}
+Each eigenvalue has a real $\beta>0$. Indeed the Dirichlet inequality and Cauchy--Schwarz bound the buckling quotient below by $k^2+\pi^2/4$ in a horizontal mode. On each $((j-1/2)\pi,j\pi)$, the derivative $(\beta+\tfrac12\sin(2\beta))/\cos^2\beta$ of $\beta\tan\beta$ is positive. The left side of \eqref{eq:root} increases from $-\infty$ to a positive value, giving exactly one zero. Where $\tan\beta\ge0$ the left side is positive, and the boundary determinant is nonzero at each pole of the tangent.
+
+For compressed vibration the checker first counts at buckling threshold $9$ and finds no relaxed eigenvalues at or below it. The vibration spectrum is therefore positive in each sector tested. At a positive eigenvalue, $\alpha^2>k^2$ and $\alpha^2+\beta^2=2s-9>0$. If $\beta^2\le0$, the even solutions are hyperbolic cosines, with a constant as the second solution when $\beta=0$. Their logarithmic boundary derivatives are distinct because $t\tanh t$ is strictly increasing on $[0,\infty)$. Thus each eigenvalue has $\beta>0$ and satisfies \eqref{eq:root}. The left side still increases on each tangent branch, since $\alpha$ also increases with $\beta$. At the cutoff $s=9$, any real $\beta=\sqrt{9-k^2}$ is less than $3<\pi$. If this cuts the first branch above its pole, the buckling count at $9$ gives a negative sign at the truncated endpoint. The checker counts roots at or below $\rho$ by comparing signs at that threshold. Once $\beta^2<\pi^2/4$, this mode and all remaining wavenumbers contribute zero.
+
+If at most one relaxed eigenvalue lies at or below $\rho$, then $\rho$ is a lower bound for the second clamped eigenvalue in the given sector. The next lemma handles thresholds with two relaxed eigenvalues. It uses the functional
+\[
+   L(u)=\int_{-1}^1 u_X(a,Y)\,\dd Y.
+\]
+Zero extensions of clamped functions lie in $\ker L$. Traces of first derivatives of $H^2$ functions make $L$ a bounded functional on the relaxed form domain.
+
+\begin{lemma}\label{lem:trace}
+Suppose $Q$ is invertible as a form on its domain and its negative index is at most two. If $L(Q^{-1}L)<0$, the restriction of $Q$ to $\ker L$ has negative index at most one and has trivial kernel. In particular $\rho$ is a lower bound for the second clamped eigenvalue in that sector.
+\end{lemma}
+
+\begin{proof}
+Set $z=Q^{-1}L$, so $Q(z,v)=L(v)$ for every $v$. Then $L(z)=Q(z,z)<0$. Every test function splits uniquely into a multiple of $z$ and an element of $\ker L$, and the two parts are $Q$-orthogonal. Inertia gives the conclusion.
+\end{proof}
+
+To evaluate the test, solve $Q_n v=1$ in the even clamped space. Write $b_n=Q_n1$, the constant term of \eqref{eq:Qn}. Let $g_1$ and $g_2$ be the even homogeneous solutions with boundary value $g_i(1)=1$, and set
+\[
+  d_i=g_i'(1),\qquad m_i=\int_0^1g_i(Y)\,\dd Y.
+\]
+For $g_1$ the pair $(m_1,d_1)$ is $(\tanh\alpha/\alpha,\alpha\tanh\alpha)$. For $g_2$ it is $(\tan\beta/\beta,-\beta\tan\beta)$ if $\beta^2>0$, with the hyperbolic pair at $\sqrt{-\beta^2}$ if $\beta^2<0$. The checker uses thresholds for which these divisions are valid. Adding $A g_1+B g_2$ to the particular solution $1/b_n$ and imposing the two conditions at $Y=1$ gives
+\begin{equation}\label{eq:inv}
+  \int_{-1}^1 Q_n^{-1}1\,\dd Y
+  =\frac{2}{b_n}\left(1+\frac{d_2m_1-d_1m_2}{d_1-d_2}\right).
+\end{equation}
+The derivative of the $n$th normalized horizontal mode at $a$ has magnitude $k_n/\sqrt a$. Hence the test in Lemma~\ref{lem:trace}, multiplied by $a$, is the sum of \eqref{eq:inv} weighted by $k_n^2$.
+
+For the tail starting at $n=N$, the derivative coefficients in \eqref{eq:Qn} give $Q_n\ge \chi k_n^4$ in $L^2(-1,1)$, where we can take
+\[
+  \chi=1-\rho/k_N^2\quad\text{or}\quad \chi=1-9/k_N^2-\rho/k_N^4,
+\]
+respectively, once $\chi>0$. Its contribution to the weighted sum is nonnegative and at most
+\[
+  \frac{2}{\chi}\sum_{n\ge N} k_n^{-2}\le \frac{2(a/\pi)^2}{\chi(N-1+\theta)}.
+\]
+The finite tests use $N=128$. The denominator tests certify invertibility in the finitely many low modes. In the tail the form controls $\|v''\|_2^2+k_n^2\|v'\|_2^2+\chi k_n^4\|v\|_2^2$, giving uniform coercivity in the separated $H^2$ norm. Together these verify invertibility of $Q$ wherever the checker uses the lemma.
+
+\section{Single-vector eigenvalue enclosures}\label{sec:temple}
+
+Let $v$ be a nonzero polynomial trial function with clamped data and the chosen parity. Denote its Rayleigh quotient by $\mu$. For compressed vibration define $r=(\Delta^2+9\Delta-\mu)v$ and $B=\int v^2$. For buckling put $r=\Delta^2v+\mu\Delta v$ and $B=\int|\nabla v|^2$. If the second eigenvalue is at least $\rho>\mu$, Temple's inequality gives
+\begin{equation}\label{eq:temple}
+  \mu-\frac{\eta\int r^2}{B(\rho-\mu)}\le\lambda_1\le\mu,
+  \qquad
+  \eta=\begin{cases}4/\pi^2&\text{for buckling},\\1&\text{for compressed vibration}.
+  \end{cases}
+\end{equation}
+\begin{samepage}
+For clarity, let $T$ be the self-adjoint operator in the Hilbert space of the Rayleigh denominator, with its inner product denoted by $\langle\cdot,\cdot\rangle_B$. The spectral theorem gives $\langle(T-\lambda_1)v,(T-\rho)v\rangle_B\ge0$. Expanding around $\mu$ proves \eqref{eq:temple} with the squared denominator norm of $(T-\mu)v$ in the numerator. In buckling the denominator space is $H^1_0$, with gradient inner product. The residual in that space is the Riesz representative of $w\mapsto\int rw$ by integration by parts. Its norm is bounded by $(2/\pi)\|r\|_2$ by the Dirichlet inequality on the full strip. This proves the stated factor. The polynomial trial functions belong to the operator domains in both problems, by these same integration-by-parts identities.
+\end{samepage}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{llrr@{\qquad}llrr}
+\toprule
+ $d$ & Problem & $a$ & Parity & $d$ & Problem & $a$ & Parity\\
+\midrule
+ 4 & Buckling & $4$ & $\evenEven$ & 6 & Vibration & $3.5$ & $\evenEven$\\
+ 4 & Buckling & $4.86810$ & $\evenEven$ & 6 & Vibration & $4$ & $\evenEven$\\
+ 4 & Buckling & $4.86815$ & $\oddEven$ & 6 & Vibration & $4.50870$ & $\evenEven$\\
+ 4 & Buckling & $5.5$ & $\oddEven$ & 6 & Vibration & $4.50880$ & $\oddEven$\\
+ 4 & Buckling & $6$ & $\oddEven$ & 6 & Vibration & $5$ & $\oddEven$\\
+ 4 & Buckling & $6.5$ & $\oddEven$ & 6 & Vibration & $5.5$ & $\oddEven$\\
+ 6 & Buckling & $3$ & $\evenEven$ & 6 & Vibration & $6.93450$ & $\oddEven$\\
+ 6 & Buckling & $3.55160$ & $\evenEven$ & 6 & Vibration & $6.93500$ & $\evenEven$\\
+ 6 & Buckling & $3.55170$ & $\oddEven$ & 6 & Vibration & $7.5$ & $\evenEven$\\
+ 6 & Buckling & $4$ & $\oddEven$ & 6 & Vibration & $8$ & $\evenEven$\\
+ 6 & Buckling & $4.5$ & $\oddEven$ & & & & \\
+ 6 & Buckling & $5.98750$ & $\oddEven$ & & & & \\
+ 6 & Buckling & $5.98800$ & $\evenEven$ & & & & \\
+ 6 & Buckling & $6.5$ & $\evenEven$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Parity of the simple first eigenvalue at the certified test points. The first $\evenEven$ and $\oddEven$ eigenvalues differ by more than $10^{-6}$ at every listed point.}
+\label{tab:gaps}
+\end{table}
+
+\section{Polynomial moments and finite checks}
+
+Put $f(x)=1-(x^2+19x^d)/20$. On the pullback of \eqref{eq:domain}, use trial functions $(f(x)-y^2)^2$ times a tensor product expansion in Legendre polynomials. The squared factor enforces both clamped conditions. In the expansion, $P_{2i+p}(x)P_{2j}(y)$ has $0\le i<19$, $0\le j<8$ and $p=0,1$ for the two parities. The coefficients are rational decimals. Floating-point quadrature and residual least squares suffice to find them. The proof treats them as fixed inputs and integrates their products and derivatives with interval bounds.
+
+\pagebreak[2]
+The pulled-back domain is $\widehat\Omega_d=\Omega_d(1)$. Odd powers of either coordinate integrate to zero, and $M_{p,q}=\int_{\widehat\Omega_d} x^{2p}y^{2q}\,\dd x\,\dd y$. Put $m=d/2$, $b=1/20$ and $c=19/20$. The moment recurrences are
+\begin{align*}
+ (2p+1+3m)cM_{p+m,0}&=(2p+1)M_{p,0}-(2p+4)bM_{p+1,0},\\
+ (2q+1)M_{p,q}&=(2q-1)\bigl(M_{p,q-1}-bM_{p+1,q-1}-cM_{p+m,q-1}\bigr),\quad q\ge1.
+\end{align*}
+The first follows by integrating $(x^{2p+1}f^{3/2})'$ and the second by integrating in $y$ and using $f=1-bx^2-cx^{2m}$. For the initial $m$ moments use
+\[
+ f(x)=(1-x^2)H(x),\qquad H(x)=1+c\sum_{j=1}^{m-1}x^{2j}.
+\]
+The midpoint $s_0=1+c(m-1)/2$ of the range of $H$ gives $|H/s_0-1|\le r_0=(s_0-1)/s_0<1/2$. Expand $\sqrt H$ in powers of $H/s_0-1$ and keep the first $365$ terms. The pointwise remainder is bounded by $\sqrt{s_0}\,r_0^{365}/(1-r_0)$ since $|\binom{1/2}{n}|\le1$. In $M_{p,0}=4\int_0^1 x^{2p}\sqrt{f(x)}\,\dd x$ the resulting integrals reduce to moments of $\sqrt{1-x^2}$ on $[0,1]$, starting at $\pi/4$ and increasing degree by the ratio $(2p+1)/(2p+4)$.
+
+The point checker evaluates the threshold count, the trace bound when needed, and \eqref{eq:temple} with 155-decimal-digit ball arithmetic \cite{arb}. It encloses both first eigenvalues at every point in Table~\ref{tab:gaps} in intervals of width less than $4\times10^{-12}$. At $a=8$ both even-in-$Y$ sector lower bounds for compressed vibration exceed $1.75$. The odd-in-$Y$ bound and domain inclusion extend that estimate to $[3.5,8]$.
+
+\section{Parity between the test points}\label{sec:continuum}
+
+Write $\lambda_{\evenEven}$ and $\lambda_{\oddEven}$ for the two sector minima, and set $g=\lambda_{\oddEven}-\lambda_{\evenEven}$. Divide each parameter span at the endpoints of its crossing brackets. The resulting pieces are covered by closed cells with rational endpoints. On a cell $[a_l,a_r]$ the rectangle bound at $a_r$ yields a second-eigenvalue bound $\rho$ over the whole cell by domain inclusion. The checker verifies $\rho>\mu$ everywhere on the cell for both trials, proving sector simplicity. Here and below each sector uses its own $\rho$ and $\mu$.
+
+Set $\gamma=a^{-2}$. Use a fixed trial polynomial on cells outside the crossing brackets. On a crossing bracket the trial coefficients may be affine in $\gamma$. All integrals reduce to polynomial expressions in $\gamma$, evaluated about the trial's reference parameter. For a trial $v$ of denominator norm $\sqrt{B(v)}$, let $N(v)$ denote the numerator of its Rayleigh quotient and let $r$ be as in Section~\ref{sec:temple}. The polynomial for $B(v)r$ is formed before taking its norm. The triangle inequality on its coefficient norms, followed by division by $B(v)$, bounds $\|r\|_2$. Thus \eqref{eq:temple} gives $\mu-\mathcal E\le\lambda_1\le\mu$ on the cell. To test $g$, the checker uses
+\begin{equation}\label{eq:diff}
+ \mu_{\oddEven}-\mu_{\evenEven}-\mathcal E_{\oddEven}
+ \le g\le
+ \mu_{\oddEven}-\mu_{\evenEven}+\mathcal E_{\evenEven}.
+\end{equation}
+It forms the numerator $N_{\oddEven}B_{\evenEven}-N_{\evenEven}B_{\oddEven}$ before interval evaluation. This retains cancellation between the two sector quotients.
+
+Inside a crossing bracket we bound $\dot g$, where the dot denotes differentiation in $\log a$. For either simple sector, normalize the trial $v$ and a true first eigenfunction $u$ by $B(v)=B(u)=1$ and choose their relative sign so $\zeta=\langle u,v\rangle_B\ge0$. Take $S^2\ge\|(T-\mu)v\|_B^2$ from the same residual estimate and put $h=S^2/(\rho-\mu)^2$. The spectral projection off the first mode has squared norm at most $h$, and $(1-\zeta)^2\le h^2$. With $e=v-u$, the spectral theorem also gives
+\begin{equation}\label{eq:distance}
+  B(e)\le h+h^2,\qquad N(e)\le\rho h+\mu h^2.
+\end{equation}
+Indeed $t/(t-\mu)^2$ decreases for $t\ge\rho>\mu>0$. The first-mode contribution to $N(e)$ is at most $\mu h^2$.
+
+In the pulled-back coordinates let $\Delta_\gamma=\gamma\partial_x^2+\partial_y^2$. Use the quadratic forms $A(v)=\|\Delta_\gamma v\|_2^2$, $G(v)=\gamma\|v_x\|_2^2+\|v_y\|_2^2$ and $M(v)=\|v\|_2^2$. In buckling \eqref{eq:distance} directly bounds $G(e)$ and $A(e)$. For compressed vibration it bounds $M(e)$ and $N(e)=A(e)-9G(e)$. Cauchy--Schwarz gives $G(e)^2\le A(e)M(e)$ and then $A(e)\le 2N(e)+81M(e)$. Hence we can bound both $A(e)$ and $G(e)$ in this case as well.
+
+A resolvent projection of the analytic compact operator $(N+C B)^{-1}B$ on $H^2_0$, for a sufficiently large $C$, gives a locally differentiable eigenfunction at each simple sector eigenvalue. Differentiating the normalized eigenvalue equation gives $\dot\lambda_1=\dot A(u)-\lambda_1\dot G(u)$ for buckling and $\dot\lambda_1=\dot A(u)-9\dot G(u)$ for vibration. The dots on a form keep its argument fixed. Integration by parts gives $\langle v_{xx},v_{yy}\rangle=\|v_{xy}\|_2^2$, so $-\dot A$ and $-\dot G$ are positive semidefinite, bounded by $4A$ and $2G$ respectively. Consequently
+\begin{align*}
+ |\dot A(v)-\dot A(u)|&\le 4\sqrt{A(e)}\bigl(2\sqrt{A(v)}+\sqrt{A(e)}\bigr),\\
+ |\dot G(v)-\dot G(u)|&\le 2\sqrt{G(e)}\bigl(2\sqrt{G(v)}+\sqrt{G(e)}\bigr).
+\end{align*}
+\begin{samepage}
+For buckling, $0<\lambda_1\le\mu$, $\mu-\lambda_1\le\mathcal E$ and $|\dot G(v)|\le 2G(v)=2$. Thus the error in $\dot A(v)-\mu\dot G(v)$ is at most the first bound plus $\mu$ times the second bound and $2\mathcal E$. For vibration the coefficient of the second bound is $9$. The arithmetic uses form derivatives with the trial polynomial fixed at its current value, even when the chosen trial varies across the bracket.
+\end{samepage}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The interval checker verifies \eqref{eq:diff} with the asserted signs on the three full spans outside the brackets. In each bracket it verifies a strict derivative sign for $g$ in the direction of the endpoint sign change. Hence each bracket has exactly one zero, and each zero is transverse. The sector separation on every cell shows that both tied branches are simple within their sectors. Together with the odd-in-$Y$ exclusion in Section~2 this proves the stated multiplicities and all intermediate parity assertions. The uniform energy lower bound was proved in Section~5.
+\end{proof}
+
+\paragraph{Reproducibility.} The ancillary files contain the trial polynomials and the interval checkers. With \texttt{python-flint} installed, run \texttt{python -B -I verify.py} for the 24 point comparisons and \texttt{python -B -I verify\_ranges.py} for the interval coverage and five unique crossings.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{antunes}
+P.~R.~S. Antunes, On the buckling eigenvalue problem,
+\emph{J. Phys. A} \textbf{44} (2011), 215205.
+\doi{10.1088/1751-8113/44/21/215205}.
+
+\bibitem{compression}
+P.~R.~S. Antunes, D. Buoso and P. Freitas, On the behavior of clamped plates under large compression,
+\emph{SIAM J. Appl. Math.} \textbf{79} (2019), 1872--1891.
+\doi{10.1137/19M1249606}.
+
+\bibitem{buoso-parini}
+D. Buoso and E. Parini, The buckling eigenvalue problem in the annulus,
+\emph{Commun. Contemp. Math.} \textbf{23} (2021), 2050044.
+\doi{10.1142/S0219199720500443}.
+
+\bibitem{arb}
+F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\doi{10.1109/TC.2017.2690633}.
+\end{thebibliography}
+\end{document}
