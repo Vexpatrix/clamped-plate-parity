@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this repository, please cite the preprint.
+message: If you use this repository, please cite the manuscript archived on Zenodo.
 title: Parity changes of the first mode of a strictly convex clamped plate
 authors:
 - family-names: Duncan
@@ -8,10 +8,15 @@ authors:
 repository-code: https://github.com/Vexpatrix/clamped-plate-parity
 license: CC-BY-4.0
 keywords:
-- Clamped plate
+- clamped plate
 - buckling
 - reflection parity
 - eigenvalue multiplicity
+- biharmonic operator
+- spectral theory
+- strictly convex domain
+- compressed plate
+- sign-changing eigenfunction
 preferred-citation:
   type: unpublished
   title: Parity changes of the first mode of a strictly convex clamped plate
@@ -19,6 +24,8 @@ preferred-citation:
   - family-names: Duncan
     given-names: Daniel
     orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-03'
   year: 2026
-  url: https://github.com/Vexpatrix/clamped-plate-parity
-  notes: Preprint dated 2 December 2026.
+  doi: 10.5281/zenodo.24799878
+  url: https://doi.org/10.5281/zenodo.24799878
+  notes: Preprint deposited on Zenodo.

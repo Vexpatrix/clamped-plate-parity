@@ -2,9 +2,9 @@
 
 **Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980)
 
-[CC BY 4.0](LICENSE)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24799878.svg)](https://doi.org/10.5281/zenodo.24799878) · [CC BY 4.0](LICENSE)
 
-**Keywords** · Clamped plate, buckling, reflection parity, eigenvalue multiplicity
+**Keywords** · clamped plate, buckling, reflection parity, eigenvalue multiplicity, biharmonic operator, spectral theory, strictly convex domain, compressed plate, sign-changing eigenfunction
 
 [Paper (PDF)](clamped-plate-parity.pdf) · [LaTeX source](clamped-plate-parity.tex) · [Verification instructions](anc/README.txt)
 
@@ -54,7 +54,7 @@ Continuum parity and five unique crossings verified.
 
 ## Citation
 
-Cite the [GitHub-hosted preprint](https://github.com/Vexpatrix/clamped-plate-parity), dated 2 December 2026.
+Cite the [Zenodo version of the manuscript](https://doi.org/10.5281/zenodo.24799878). The manuscript and verification files are covered by [CC BY 4.0](LICENSE).
 
 ```bibtex
 @misc{duncan2026clampedparity,
@@ -62,9 +62,11 @@ Cite the [GitHub-hosted preprint](https://github.com/Vexpatrix/clamped-plate-par
   title        = {{Parity changes of the first mode of a strictly convex clamped plate}},
   year         = {2026},
   month        = dec,
-  howpublished = {GitHub-hosted preprint},
-  note         = {Manuscript dated 2 December 2026},
-  url          = {https://github.com/Vexpatrix/clamped-plate-parity}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24799878},
+  url          = {https://doi.org/10.5281/zenodo.24799878},
+  keywords     = {clamped plate, buckling, reflection parity, eigenvalue multiplicity, biharmonic operator, spectral theory, strictly convex domain, compressed plate, sign-changing eigenfunction},
+  copyright    = {Creative Commons Attribution 4.0 International}
 }
 ```
 
